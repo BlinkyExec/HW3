@@ -80,8 +80,12 @@ public class Polynomial {
 	 * @post: this polynomial and the given polynomial are not changed
 	 */
 	public Polynomial adds(Polynomial polynomial) {
-		// TODO (Question 3): implement
-		return null;
+		int maxDegree = Math.max(this.getDegree(), polynomial.getDegree());
+		double[] sumCoefficients = new double[maxDegree + 1];
+		for (int i = 0; i <= maxDegree; i++) {
+			sumCoefficients[i] = this.getCoefficient(i) + polynomial.getCoefficient(i);
+		}
+		return new Polynomial(sumCoefficients);
 	}
 
 	/*
@@ -90,16 +94,23 @@ public class Polynomial {
 	 * @post: this polynomial is not changed
 	 */
 	public Polynomial multiply(double a) {
-		// TODO (Question 3): implement
-		return null;
+		int degree = this.getDegree();
+		double[] resultCoefficients = new double[degree + 1];
+		for (int i = 0; i <= degree; i++) {
+			resultCoefficients[i] = this.getCoefficient(i) * a;
+		}
+		return new Polynomial(resultCoefficients);
 	}
 
 	/*
 	 * Returns the value of this polynomial for the given x.
 	 */
 	public double computePolynomial(double x) {
-		// TODO (Question 4): implement
-		return 0.0;
+		double result = 0.0;
+		for (int i = this.getDegree(); i >= 0; i--) {
+			result = result * x + this.getCoefficient(i);
+		}
+		return result;
 	}
 
 	/*
@@ -110,8 +121,15 @@ public class Polynomial {
 	 * @post: this polynomial is not changed
 	 */
 	public Polynomial getFirstDerivation() {
-		// TODO (Question 5): implement
-		return null;
+		int degree = this.getDegree();
+		if (degree == 0) {
+			return new Polynomial();
+		}
+		double[] derivCoefficients = new double[degree];
+		for (int i = 1; i <= degree; i++) {
+			derivCoefficients[i - 1] = i * this.getCoefficient(i);
+		}
+		return new Polynomial(derivCoefficients);
 	}
 
 	/*
@@ -120,7 +138,8 @@ public class Polynomial {
 	 * is 0, and the value of the second derivative at x is not 0.
 	 */
 	public boolean isExtrema(double x) {
-		// TODO (Question 6): implement
-		return false;
+		Polynomial firstDeriv = this.getFirstDerivation();
+		Polynomial secondDeriv = firstDeriv.getFirstDerivation();
+		return firstDeriv.computePolynomial(x) == 0 && secondDeriv.computePolynomial(x) != 0;
 	}
 }
